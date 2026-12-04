@@ -48,6 +48,9 @@ export function LoginPage({ onSuccess }) {
               </button>
             </span>
           </label>
+          <Link className="-mt-2 justify-self-end text-sm font-bold text-red-700 underline decoration-red-300 underline-offset-4 hover:text-red-800" to="/recuperar-senha">
+            Esqueceu a senha?
+          </Link>
           {error && <p className="m-0 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800" role="alert">{error}</p>}
           <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-red-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={loading}>
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}

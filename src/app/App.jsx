@@ -5,6 +5,7 @@ import { EventDetails } from '../features/public/EventDetails'
 import { ResultsPage } from '../features/public/ResultsPage'
 import { LandingPage } from '../features/landing/LandingPage'
 import { LoginPage } from '../features/auth/pages/LoginPage'
+import { PasswordRecoveryPage } from '../features/auth/pages/PasswordRecoveryPage'
 import { RegisterPage } from '../features/auth/pages/RegisterPage'
 import { Logo } from '../components/brand/Logo'
 import { authApi } from '../services/api/client'
@@ -74,6 +75,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<LandingPage user={user} onLogout={signOut} onAuth={openAuth} onEvent={(event) => navigate(`/eventos/${event.slug || event.id}`, { state: { event } })} />} />
         <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage onSuccess={signIn} />} />
+        <Route path="/recuperar-senha" element={<PasswordRecoveryPage />} />
         <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage onSuccess={signIn} />} />
         <Route element={<LegacyLayout user={user} onLogout={signOut} />}>
           <Route path="/eventos/:eventId" element={<EventDetailsRoute onAuth={openAuth} />} />
