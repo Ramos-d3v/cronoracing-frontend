@@ -37,7 +37,7 @@ Desafios expirados, usados, incorretos, e-mails desconhecidos e solicitações d
 - Limitar por IP as solicitações de código a 5 por 15 minutos e as confirmações a 10 por 15 minutos; adicionalmente, limitar reenvios por e-mail a 60 segundos. Invalidar códigos anteriores e consumir o código e atualizar a senha atomicamente.
 - Reutilizar a política de senha já aplicada no cadastro.
 - Configurar SMTP por `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` e `SMTP_FROM`, mais uma chave dedicada `PASSWORD_RESET_SECRET` com pelo menos 32 caracteres, em ambiente local/deploy; nunca commitar valores secretos.
-- Armazenar um HMAC-SHA-256 do código com `PASSWORD_RESET_SECRET` e separação de domínio `cronoracing:password-reset:v1`; nunca usar o segredo JWT padrão de desenvolvimento.
+- Armazenar `HMAC-SHA-256(PASSWORD_RESET_SECRET, UTF8("cronoracing:password-reset:v1\0" + code))`; o prefixo de domínio é parte da mensagem assinada, antes do código. Nunca usar o segredo JWT padrão de desenvolvimento.
 - Documentar que o envio real depende dessas variáveis. Quando SMTP ou a chave dedicada não estiverem configurados, registrar diagnóstico operacional sanitizado e retornar `503` igualmente para qualquer endereço.
 
 ## Validação
