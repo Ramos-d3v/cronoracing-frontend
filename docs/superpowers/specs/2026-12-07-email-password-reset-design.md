@@ -16,14 +16,14 @@ Alternativas consideradas:
 
 ## Fluxo e interfaces
 
-1. A página recebe o e-mail e chama `POST /api/auth/password-reset/request`.
-2. O servidor normaliza o e-mail, aplica limite por IP e cooldown por e-mail. Para e-mail válido, responde com o mesmo status e texto genérico, exista ou não uma conta. A mensagem não confirma entrega.
+1. A página recebe o e-mail e chama `POST /api/auth/password-reset/request` com `{ "email": "..." }`.
+2. O servidor normaliza o e-mail, aplica limite por IP e cooldown por e-mail. Para e-mail válido e serviço configurado, responde `202` com a mesma mensagem genérica, exista ou não uma conta: `{ "message": "Se houver uma conta com este e-mail, você receberá um código em breve." }`. A mensagem não confirma entrega.
 3. Para uma conta elegível, o servidor cria um código numérico de 6 dígitos com gerador criptograficamente seguro, persiste somente o hash com validade de 10 minutos e o envia por SMTP.
 4. A página avança para a etapa de código e nova senha. O envio poderá ser repetido após 60 segundos; cada novo código invalida o anterior.
-5. A página chama `POST /api/auth/password-reset/confirm` com e-mail, código e nova senha. O backend valida expiração e até 5 tentativas, atualiza o hash da senha e consome o código em uma única transação.
-6. Após sucesso, a página confirma a redefinição e oferece retorno ao login.
+5. A página chama `POST /api/auth/password-reset/confirm` com `{ "email": "...", "code": "123456", "new_password": "..." }`. O backend valida expiração e até 5 tentativas, atualiza o hash da senha e consome o código em uma única transação.
+6. Após sucesso, a API responde `200` com `{ "message": "Senha redefinida com sucesso." }`, sem emitir token de login. A página confirma a redefinição e oferece retorno ao login.
 
-Desafios expirados, usados, incorretos, e-mails desconhecidos e solicitações dentro do cooldown não devem expor se a conta existe. Falhas de SMTP não alteram a resposta genérica visível ao solicitante; o servidor deve emitir log operacional estruturado e sanitizado, sem e-mail, código, senha, credenciais SMTP ou conteúdo sensível.
+Desafios expirados, usados, incorretos, e-mails desconhecidos e solicitações dentro do cooldown não devem expor se a conta existe. Erros de validação retornam `400`; código inválido/expirado retorna `400` com `{ "error": "Código inválido ou expirado." }`; limite por IP retorna `429` com mensagem genérica. Se o SMTP não estiver configurado, a solicitação retorna `503` para todos os endereços, independentemente da existência da conta. Falhas de envio após a solicitação ser aceita não alteram a resposta `202`: o desafio é invalidado e o servidor emite log operacional estruturado e sanitizado, sem e-mail, código, senha, credenciais SMTP ou conteúdo sensível. O texto informa para tentar novamente após o cooldown caso o código não chegue.
 
 ## Componentes previstos
 
@@ -33,11 +33,12 @@ Desafios expirados, usados, incorretos, e-mails desconhecidos e solicitações d
 
 ## Segurança e operação
 
-- Armazenar HMAC/hash do código, nunca o código em texto claro; usar segredo do servidor com separação de domínio para esse propósito.
-- Limitar requisições e reenvios, invalidar códigos anteriores e consumir o código e atualizar a senha atomicamente.
+- Armazenar somente o HMAC do código, nunca o código em texto claro; usar segredo do servidor com separação de domínio para esse propósito.
+- Limitar por IP as solicitações de código a 5 por 15 minutos e as confirmações a 10 por 15 minutos; adicionalmente, limitar reenvios por e-mail a 60 segundos. Invalidar códigos anteriores e consumir o código e atualizar a senha atomicamente.
 - Reutilizar a política de senha já aplicada no cadastro.
-- Configurar SMTP por `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` e `SMTP_FROM`, em ambiente local/deploy; nunca commitar valores secretos.
-- Documentar que o envio real depende dessas variáveis. Quando não houver configuração ou o SMTP falhar, registrar diagnóstico operacional sanitizado e manter a resposta pública genérica para evitar enumeração.
+- Configurar SMTP por `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` e `SMTP_FROM`, mais uma chave dedicada `PASSWORD_RESET_SECRET` com pelo menos 32 caracteres, em ambiente local/deploy; nunca commitar valores secretos.
+- Armazenar um HMAC-SHA-256 do código com `PASSWORD_RESET_SECRET` e separação de domínio `cronoracing:password-reset:v1`; nunca usar o segredo JWT padrão de desenvolvimento.
+- Documentar que o envio real depende dessas variáveis. Quando SMTP ou a chave dedicada não estiverem configurados, registrar diagnóstico operacional sanitizado e retornar `503` igualmente para qualquer endereço.
 
 ## Validação
 
