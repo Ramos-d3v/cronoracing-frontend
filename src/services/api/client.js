@@ -61,6 +61,14 @@ function withToken(token, options = {}) {
 export const authApi = {
   loginAthlete: (credentials) => apiRequest('/api/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
   registerAthlete: (payload) => apiRequest('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+  requestPasswordReset: (email) => apiRequest('/api/auth/password-reset/request', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  }),
+  confirmPasswordReset: (payload) => apiRequest('/api/auth/password-reset/confirm', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }),
   getCurrentUser: (token) => apiRequest('/api/auth/me', withToken(token)),
   login: (credentials) => apiRequest('/api/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
   register: (payload) => apiRequest('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
