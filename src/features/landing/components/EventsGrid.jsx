@@ -50,16 +50,18 @@ export function EventsGrid({ events, loading, error, onRetry, onEvent }) {
           {loading && <span className="ml-auto text-xs font-semibold text-zinc-500" role="status">Atualizando eventos...</span>}
         </div>
 
-        {error && <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-l-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="status">
+        {error && <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-l-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="alert">
           <span>{error}</span>
           <button className="font-bold underline decoration-amber-700 underline-offset-2" type="button" onClick={onRetry}>Tentar novamente</button>
         </div>}
 
         {visibleEvents.length ? <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {visibleEvents.map((event, index) => <EventCard key={event.id || event.slug || `${event.name || event.title}-${index}`} event={event} status={getEventStatus(event)} onEvent={onEvent} />)}
-        </div> : <div className="mt-8 border border-dashed border-zinc-300 px-6 py-14 text-center">
-          <p className="mb-2 text-lg font-bold text-zinc-900">Nenhum evento encontrado</p>
-          <p className="mb-0 text-sm text-zinc-600">Tente outro termo ou escolha um status diferente.</p>
+        </div> : loading && events.length === 0 ? <p className="mt-8 py-12 text-center text-sm text-zinc-600" role="status">Carregando eventos...</p>
+          : error && events.length === 0 ? null
+            : <div className="mt-8 border border-dashed border-zinc-300 px-6 py-14 text-center">
+          <p className="mb-2 text-lg font-bold text-zinc-900">{events.length ? 'Nenhum evento encontrado' : 'Nenhum evento publicado no momento'}</p>
+          <p className="mb-0 text-sm text-zinc-600">{events.length ? 'Tente outro termo ou escolha um status diferente.' : 'Volte em breve para conferir novas provas.'}</p>
         </div>}
       </div>
     </section>

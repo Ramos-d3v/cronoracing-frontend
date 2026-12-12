@@ -1,3 +1,5 @@
+import { normalizeEventDetails, normalizeResults, normalizeShowcase } from './public-data'
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '')
 const REQUEST_TIMEOUT_MS = 15000
 
@@ -78,13 +80,25 @@ export const authApi = {
 export const publicApi = {
   showcase: (params = {}) => {
     const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== '' && value != null))
-    return apiRequest(`/api/public/landing-showcase${query.toString() ? `?${query}` : ''}`)
+    return apiRequest(`/api/public/landing-showcase${query.toString() ? `?${query}` : ''}`).then(normalizeShowcase)
   },
-  event: (idOrSlug) => apiRequest(`/api/public/events/${encodeURIComponent(idOrSlug)}`),
+  event: (idOrSlug) => apiRequest(`/api/public/events/${encodeURIComponent(idOrSlug)}`).then(normalizeEventDetails),
   results: (eventId, params = {}) => {
     const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== '' && value != null))
-    return apiRequest(`/api/public/events/${encodeURIComponent(eventId)}/results${query.toString() ? `?${query}` : ''}`)
+    return apiRequest(`/api/public/events/${encodeURIComponent(eventId)}/results${query.toString() ? `?${query}` : ''}`).then(normalizeResults)
   },
+}
+
+export const athleteApi = {
+  registrations: (token) => apiRequest('/api/athlete/registrations', withToken(token)),
+}
+
+export const ordersApi = {
+  checkoutPix: (token, payload) => apiRequest('/api/orders/checkout-pix', withToken(token, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })),
+  status: (token, orderId) => apiRequest(`/api/orders/${encodeURIComponent(orderId)}/status`, withToken(token)),
 }
 
 export const championshipsApi = {

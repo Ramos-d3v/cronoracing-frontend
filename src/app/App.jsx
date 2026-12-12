@@ -9,6 +9,10 @@ import { PasswordRecoveryPage } from '../features/auth/pages/PasswordRecoveryPag
 import { RegisterPage } from '../features/auth/pages/RegisterPage'
 import { Logo } from '../components/brand/Logo'
 import { authApi } from '../services/api/client'
+import { AthleteShell } from '../features/athlete/AthleteShell'
+import { AthleteExplorePage } from '../features/athlete/pages/AthleteExplorePage'
+import { AthleteRacesPage } from '../features/athlete/pages/AthleteRacesPage'
+import { AthleteCheckoutPage } from '../features/athlete/pages/AthleteCheckoutPage'
 
 export function App() {
   return (
@@ -56,7 +60,7 @@ function AppRoutes() {
     setUser(data.user)
     window.localStorage.setItem('cronoracing.session', token)
     window.localStorage.setItem('cronoracing.user', JSON.stringify(data.user))
-    navigate('/', { replace: true })
+    navigate(location.state?.from?.pathname || homeForUser(data.user), { replace: true })
   }
 
   function signOut() {
@@ -66,19 +70,27 @@ function AppRoutes() {
     window.localStorage.removeItem('cronoracing.user')
   }
 
-  function openAuth(mode) {
-    navigate(mode === 'login' ? '/login' : '/register')
+  function openAuth(mode, returnTo) {
+    navigate(mode === 'login' ? '/login' : '/register', {
+      state: returnTo ? { from: { pathname: returnTo } } : undefined,
+    })
   }
 
   return (
     <div id="top" className="app-shell">
       <Routes>
         <Route path="/" element={<LandingPage user={user} onLogout={signOut} onAuth={openAuth} onEvent={(event) => navigate(`/eventos/${event.slug || event.id}`, { state: { event } })} />} />
-        <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage onSuccess={signIn} />} />
+        <Route path="/login" element={user ? <Navigate to={homeForUser(user)} replace /> : <LoginPage onSuccess={signIn} />} />
         <Route path="/recuperar-senha" element={<PasswordRecoveryPage />} />
-        <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage onSuccess={signIn} />} />
+        <Route path="/register" element={user ? <Navigate to={homeForUser(user)} replace /> : <RegisterPage onSuccess={signIn} />} />
+        <Route path="/atleta" element={user ? <AthleteShell user={user} token={session} onLogout={signOut} /> : <Navigate to="/login" state={{ from: location }} replace />}>
+          <Route index element={<Navigate to="provas" replace />} />
+          <Route path="provas" element={<AthleteExplorePage />} />
+          <Route path="minhas-corridas" element={<AthleteRacesPage />} />
+          <Route path="checkout/:eventId" element={<AthleteCheckoutPage />} />
+        </Route>
         <Route element={<LegacyLayout user={user} onLogout={signOut} />}>
-          <Route path="/eventos/:eventId" element={<EventDetailsRoute onAuth={openAuth} />} />
+          <Route path="/eventos/:eventId" element={<EventDetailsRoute user={user} onAuth={openAuth} />} />
           <Route path="/resultados/:eventId" element={<ResultsRoute />} />
           <Route path="/organizador/*" element={user ? <AdminShell user={user} token={session} onLogout={signOut} /> : <Navigate to="/login" replace />} />
         </Route>
@@ -86,6 +98,12 @@ function AppRoutes() {
       </Routes>
     </div>
   )
+}
+
+function homeForUser(user) {
+  if (['ATHLETE', 'PILOT', 'CLIENT'].includes(String(user?.role || '').toUpperCase())) return '/atleta/provas'
+  if (['ORGANIZER', 'ADMIN', 'SUPER_ADMIN'].includes(String(user?.role || '').toUpperCase())) return '/organizador'
+  return '/'
 }
 
 function LegacyLayout({ user, onLogout }) {
@@ -117,11 +135,18 @@ function LegacyLayout({ user, onLogout }) {
   )
 }
 
-function EventDetailsRoute({ onAuth }) {
+function EventDetailsRoute({ user, onAuth }) {
   const { eventId } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
-  return <EventDetails event={location.state?.event} eventId={eventId} onBack={() => navigate('/')} onAuth={onAuth} />
+  return <EventDetails
+    event={location.state?.event}
+    eventId={eventId}
+    onBack={() => navigate('/')}
+    onAuth={onAuth}
+    user={user}
+    onRegister={(event) => navigate(`/atleta/checkout/${encodeURIComponent(event.id)}`)}
+  />
 }
 
 function ResultsRoute() {

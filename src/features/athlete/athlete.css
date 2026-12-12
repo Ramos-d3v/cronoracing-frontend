@@ -1,0 +1,134 @@
+.athlete-shell { min-height:100vh; }
+.athlete-header { align-items:center; border-bottom:1px solid var(--line); display:flex; gap:30px; justify-content:space-between; margin:auto; max-width:1440px; padding:19px 5vw; }
+.athlete-brand { align-items:center; color:var(--ink); display:flex; gap:15px; text-decoration:none; }
+.athlete-brand-label,.athlete-eyebrow,.athlete-result-count,.athlete-event-location,.athlete-card-index,.athlete-event-date,.athlete-registration-date,.athlete-registration-state>span,.athlete-footer,.athlete-intro-mark>span,.athlete-intro-mark>strong { font-family:'DM Mono',monospace; }
+.athlete-brand-label { border-left:1px solid var(--line); color:var(--muted); font-size:9px; letter-spacing:.13em; padding:7px 0 7px 15px; }
+.athlete-nav { align-items:center; display:flex; gap:6px; margin-left:auto; }
+.athlete-nav a { border-bottom:2px solid transparent; color:var(--muted); font-size:11px; font-weight:800; padding:12px 14px; text-decoration:none; transition:color .2s,border-color .2s; }
+.athlete-nav a:hover,.athlete-nav a.active { border-color:var(--orange); color:var(--ink); }
+.athlete-account { align-items:center; display:flex; gap:9px; }
+.athlete-avatar { align-items:center; background:var(--orange); border-radius:50%; display:inline-flex; font:700 11px 'DM Mono'; height:29px; justify-content:center; width:29px; }
+.athlete-account-name { font-size:11px; font-weight:700; }
+.athlete-account button { background:none; border:0; color:var(--muted); font:10px 'DM Mono'; margin-left:6px; padding:8px 0 8px 7px; }
+.athlete-page { margin:auto; max-width:1280px; min-height:68vh; padding:58px 5vw 110px; }
+.athlete-intro { align-items:center; display:grid; gap:8vw; grid-template-columns:1fr 250px; margin:0 auto 100px; max-width:1100px; }
+.athlete-intro h1,.athlete-checkout-page>h1 { font-size:clamp(58px,8.5vw,110px); line-height:.86; }
+.athlete-intro h1 em,.athlete-section-heading h2 em,.athlete-form-heading h2 em,.athlete-checkout-page>h1 em,.athlete-empty h2 em { color:var(--orange); font-style:normal; }
+.athlete-eyebrow { align-items:center; color:var(--muted); display:flex; font-size:9px; gap:9px; letter-spacing:.12em; margin:0 0 19px; text-transform:uppercase; }
+.athlete-eyebrow>span { background:var(--orange); border-radius:50%; display:inline-block; height:7px; width:7px; }
+.athlete-lead { color:var(--muted); font-size:14px; line-height:1.6; margin:26px 0 0; max-width:410px; }
+.athlete-intro-mark { align-items:flex-start; background:var(--ink); color:var(--paper); display:flex; flex-direction:column; height:205px; justify-content:space-between; overflow:hidden; padding:19px; position:relative; }
+.athlete-intro-mark:after { border:1px solid rgba(242,240,233,.28); border-radius:50%; content:''; height:185px; position:absolute; right:-68px; top:51px; transform:rotate(-25deg); width:150px; }
+.athlete-intro-mark>span { color:var(--orange); font-size:11px; }
+.athlete-intro-mark>strong { font-size:12px; font-weight:500; letter-spacing:.1em; line-height:1.45; }
+.athlete-intro-mark>i { background:var(--lime); bottom:20px; height:3px; position:absolute; right:22px; transform:rotate(-45deg); width:80px; }
+.athlete-section-heading { align-items:end; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; margin-bottom:25px; padding-bottom:20px; }
+.athlete-section-heading h2 { font-size:clamp(41px,5vw,62px); line-height:.9; }
+.athlete-result-count { color:var(--muted); font-size:9px; letter-spacing:.12em; padding-bottom:5px; }
+.athlete-filters { display:grid; gap:12px; grid-template-columns:minmax(0,1fr) 250px; margin:26px 0 35px; }
+.athlete-filters input,.athlete-filters select,.athlete-checkout-form input,.athlete-checkout-form select { background:transparent; border:1px solid var(--line); border-radius:0; color:var(--ink); min-height:47px; outline:0; padding:12px 14px; width:100%; }
+.athlete-filters input:focus,.athlete-filters select:focus,.athlete-checkout-form input:focus,.athlete-checkout-form select:focus { border-color:var(--orange); box-shadow:0 0 0 2px rgba(242,106,61,.12); }
+.athlete-filters input::placeholder { color:#9b9d92; }
+.athlete-event-grid { display:grid; gap:15px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.athlete-event-card { background:#e5e2d9; color:var(--ink); min-width:0; text-decoration:none; transition:transform .23s,box-shadow .23s; }
+.athlete-event-card:hover { box-shadow:0 14px 35px rgba(23,25,22,.12); transform:translateY(-5px); }
+.athlete-event-visual { align-items:flex-start; background-color:#cdd4be; background-image:repeating-linear-gradient(130deg,transparent 0 27px,rgba(23,25,22,.055) 28px 29px); background-position:center; background-size:cover; display:flex; height:160px; justify-content:space-between; padding:15px; }
+.athlete-card-index { background:var(--orange); color:var(--ink); font-size:10px; padding:7px 8px; }
+.athlete-event-date { background:var(--paper); color:var(--ink); font-size:9px; padding:8px 9px; text-transform:uppercase; }
+.athlete-event-content { padding:21px 20px 19px; }
+.athlete-event-location { color:var(--muted); font-size:9px; letter-spacing:.05em; margin:0 0 11px; text-transform:uppercase; }
+.athlete-event-content h3 { font-size:27px; line-height:.98; min-height:53px; }
+.athlete-category-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:17px; min-height:22px; }
+.athlete-category-list span { border:1px solid var(--line); color:var(--muted); font:9px 'DM Mono'; padding:4px 7px; }
+.athlete-card-link { align-items:center; border-top:1px solid var(--line); display:flex; font:10px 'DM Mono'; justify-content:space-between; margin-top:18px; padding-top:14px; text-transform:uppercase; }
+.athlete-card-link b { color:var(--orange); font-size:16px; }
+.athlete-feedback { color:var(--muted); font-size:13px; line-height:1.6; padding:23px 0; }
+.athlete-feedback-error { background:#f5d6cd; color:#9c321b; padding:17px 19px; }
+.athlete-feedback-error p { margin:0 0 12px; }
+.athlete-button { align-items:center; background:var(--ink); border:0; color:var(--paper); display:inline-flex; font:800 10px 'DM Mono'; gap:20px; justify-content:center; padding:15px 19px; text-decoration:none; text-transform:uppercase; transition:background .2s,transform .2s; }
+.athlete-button:hover { background:#30362c; transform:translateY(-2px); }
+.athlete-button:disabled { cursor:not-allowed; opacity:.5; transform:none; }
+.athlete-empty { align-items:center; border-top:1px solid var(--line); display:flex; gap:25px; padding:26px 0; }
+.athlete-empty-index { color:var(--orange); font:13px 'DM Mono'; }
+.athlete-empty h3 { font-size:25px; letter-spacing:-.05em; }
+.athlete-empty p { color:var(--muted); font-size:12px; margin:8px 0 0; }
+.athlete-races-intro { margin-bottom:65px; }
+.athlete-races-groups { display:grid; gap:60px; }
+.athlete-races-heading { margin-bottom:12px; }
+.athlete-registration-card { align-items:center; border-bottom:1px solid var(--line); display:grid; gap:20px; grid-template-columns:170px 1fr 180px; padding:21px 2px; }
+.athlete-registration-date { align-items:center; color:var(--muted); display:flex; font-size:10px; gap:12px; }
+.athlete-status-dot { background:#d49b3f; border-radius:50%; display:inline-block; height:7px; width:7px; }
+.athlete-status-dot.is-paid { background:#65a25b; }
+.athlete-registration-main h3 { font-size:24px; }
+.athlete-registration-main>p:last-child { color:var(--muted); font-size:11px; margin:8px 0 0; }
+.athlete-registration-state { align-items:flex-end; display:flex; flex-direction:column; gap:9px; }
+.athlete-registration-state>span { color:var(--muted); font-size:9px; text-transform:uppercase; }
+.athlete-registration-state a { color:var(--ink); font:10px 'DM Mono'; text-decoration:none; text-transform:uppercase; }
+.athlete-registration-state a b { color:var(--orange); }
+.athlete-empty-large { align-items:flex-start; border-bottom:1px solid var(--line); gap:8vw; padding:42px 2px 52px; }
+.athlete-empty-large>div { max-width:630px; }
+.athlete-empty-large h2 { font-size:clamp(43px,6vw,74px); line-height:.91; }
+.athlete-empty-large>div>p:not(.athlete-eyebrow) { color:var(--muted); font-size:13px; margin:21px 0 24px; }
+.athlete-empty-large .athlete-eyebrow { margin-bottom:17px; }
+.athlete-footer { align-items:center; border-top:1px solid var(--line); color:var(--muted); display:flex; font-size:8px; justify-content:space-between; letter-spacing:.12em; margin:auto; max-width:1440px; padding:23px 5vw; }
+.athlete-checkout-page { max-width:1050px; }
+.athlete-back-link { color:var(--muted); display:inline-block; font:10px 'DM Mono'; margin-bottom:40px; text-decoration:none; text-transform:uppercase; }
+.athlete-checkout-intro { margin-bottom:55px; }
+.athlete-checkout-intro h1 { font-size:clamp(58px,8vw,95px); }
+.athlete-checkout-form { display:grid; gap:14px; }
+.athlete-form-section { background:#e5e2d9; display:grid; gap:18px; padding:26px; }
+.athlete-form-heading { align-items:flex-start; border-bottom:1px solid var(--line); display:flex; gap:19px; padding-bottom:18px; }
+.athlete-form-heading>span { color:var(--orange); font:11px 'DM Mono'; padding-top:3px; }
+.athlete-form-heading .athlete-eyebrow { margin-bottom:9px; }
+.athlete-form-heading h2 { font-size:clamp(31px,4vw,47px); }
+.athlete-checkout-form label { color:var(--muted); display:grid; font:10px 'DM Mono'; gap:8px; text-transform:uppercase; }
+.athlete-form-grid { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.athlete-field-wide { grid-column:1/-1; }
+.athlete-optional { color:#9b9d92; font-size:9px; text-transform:none; }
+.athlete-terms-copy { background:var(--paper); color:var(--muted); font:11px/1.6 'Manrope',sans-serif; max-height:190px; overflow:auto; padding:17px; white-space:pre-wrap; }
+.athlete-checkout-form .athlete-terms-check { align-items:start; color:var(--ink); display:flex; font:11px/1.5 'Manrope',sans-serif; gap:10px; text-transform:none; }
+.athlete-terms-check input { accent-color:var(--orange); flex:0 0 16px; height:16px; margin:0; min-height:16px; padding:0; width:16px; }
+.athlete-checkout-submit { align-items:center; border-top:1px solid var(--line); display:flex; justify-content:space-between; padding:24px 2px; }
+.athlete-checkout-submit>div { display:grid; gap:6px; }
+.athlete-checkout-submit strong { font:500 27px 'Space Grotesk'; }
+.athlete-payment-card { background:#e5e2d9; display:grid; gap:15px; justify-items:start; margin-top:44px; max-width:620px; padding:30px; }
+.athlete-payment-card h2 { font-size:42px; }
+.athlete-payment-card>p:not(.athlete-eyebrow) { color:var(--muted); font-size:13px; margin:0; }
+.athlete-pix-qr { background:#fff; max-width:220px; padding:10px; }
+.athlete-pix-code { width:100%; }
+.athlete-pix-code textarea { background:var(--paper); border:1px solid var(--line); font:11px 'DM Mono'; margin-top:5px; padding:12px; resize:vertical; width:100%; }
+
+@media (max-width:900px) {
+  .athlete-header { flex-wrap:wrap; gap:12px; }
+  .athlete-nav { order:3; width:100%; }
+  .athlete-nav a { flex:1; padding-left:5px; padding-right:5px; text-align:center; }
+  .athlete-event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .athlete-registration-card { grid-template-columns:130px 1fr 150px; }
+}
+@media (max-width:600px) {
+  .athlete-header { padding:15px 20px; }
+  .athlete-brand-label { display:none; }
+  .athlete-account-name { display:none; }
+  .athlete-page { padding:42px 20px 70px; }
+  .athlete-intro { gap:28px; grid-template-columns:1fr; margin-bottom:62px; }
+  .athlete-intro-mark { height:110px; max-width:100%; }
+  .athlete-intro-mark:after { height:130px; right:-30px; top:10px; width:110px; }
+  .athlete-intro-mark>strong { font-size:10px; }
+  .athlete-intro-mark>i { bottom:14px; }
+  .athlete-filters { grid-template-columns:1fr; }
+  .athlete-event-grid { grid-template-columns:1fr; }
+  .athlete-event-visual { height:145px; }
+  .athlete-registration-card { align-items:start; gap:12px; grid-template-columns:1fr auto; }
+  .athlete-registration-date { grid-column:1/-1; }
+  .athlete-registration-main h3 { font-size:21px; }
+  .athlete-registration-state { align-items:flex-end; grid-column:2; grid-row:2; }
+  .athlete-races-groups { gap:43px; }
+  .athlete-empty-large { gap:24px; }
+  .athlete-footer { align-items:flex-start; flex-direction:column; gap:9px; padding:20px; }
+  .athlete-form-section { padding:19px; }
+  .athlete-form-grid { grid-template-columns:1fr; }
+  .athlete-field-wide { grid-column:auto; }
+  .athlete-checkout-submit { align-items:stretch; flex-direction:column; gap:16px; }
+  .athlete-checkout-submit .athlete-button { width:100%; }
+  .athlete-payment-card { padding:22px; }
+}

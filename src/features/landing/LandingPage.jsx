@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { publicApi } from '../../services/api/client'
-import { upcomingRaces } from './data'
 import { AboutSection } from './components/AboutSection'
 import { EventsGrid } from './components/EventsGrid'
 import { Footer } from './components/Footer'
@@ -8,7 +7,7 @@ import { Header } from './components/Header'
 import { HeroSection } from './components/HeroSection'
 
 export function LandingPage({ onAuth, onEvent, user, onLogout }) {
-  const [events, setEvents] = useState(upcomingRaces)
+  const [events, setEvents] = useState([])
   const [requestNumber, setRequestNumber] = useState(0)
   const [status, setStatus] = useState({ loading: true, error: '' })
 
@@ -16,14 +15,12 @@ export function LandingPage({ onAuth, onEvent, user, onLogout }) {
     let active = true
     publicApi.showcase().then((data) => {
       if (active) {
-        const apiEvents = data?.upcoming_events || []
-        setEvents(apiEvents.length ? apiEvents : upcomingRaces)
-        setStatus({ loading: false, error: apiEvents.length ? '' : 'Exibindo eventos de demonstração enquanto não há eventos ao vivo disponíveis.' })
+        setEvents(data?.upcoming_events || [])
+        setStatus({ loading: false, error: '' })
       }
     }).catch(() => {
       if (active) {
-        setEvents(upcomingRaces)
-        setStatus({ loading: false, error: 'Exibindo eventos de demonstração enquanto a vitrine ao vivo está indisponível.' })
+        setStatus({ loading: false, error: 'Não foi possível carregar os eventos. Verifique a conexão e tente novamente.' })
       }
     })
     return () => { active = false }
